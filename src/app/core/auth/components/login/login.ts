@@ -10,9 +10,15 @@ import { Router } from '@angular/router';
 @Component({
   selector: 'app-login',
   standalone: true,
-  imports: [CommonModule, FormsModule, MatInputModule, MatButtonModule, MatIconModule],
- templateUrl: './login.html',
- styleUrls: ['./login.scss'],
+  imports: [
+    CommonModule,
+    FormsModule,
+    MatInputModule,
+    MatButtonModule,
+    MatIconModule,
+  ],
+  templateUrl: './login.html',
+  styleUrls: ['./login.scss'],
 })
 export class LoginComponent {
   username = '';

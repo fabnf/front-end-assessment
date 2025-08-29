@@ -21,7 +21,9 @@ describe('LoginComponent (zoneless via Injector)', () => {
     });
 
     // runInInjectionContext ensures inject() works in the component
-    component = runInInjectionContext(injector, () => injector.get(LoginComponent));
+    component = runInInjectionContext(injector, () =>
+      injector.get(LoginComponent),
+    );
   });
 
   it('should create the component', () => {

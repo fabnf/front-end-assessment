@@ -23,7 +23,9 @@ describe('isLoggedInGuard (zoneless via Injector)', () => {
 
     // runInInjectionContext ensures `inject()` inside the guard works
     const guardFn = () =>
-      runInInjectionContext(injector, () => isLoggedInGuard(null as any, null as any));
+      runInInjectionContext(injector, () =>
+        isLoggedInGuard(null as any, null as any),
+      );
 
     // Expose to tests
     (globalThis as any).guardFn = guardFn;

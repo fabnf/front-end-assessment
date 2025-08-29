@@ -13,7 +13,7 @@ export class LoginService {
   async login(username: string, password: string): Promise<boolean> {
     try {
       const user = await firstValueFrom(
-        this.http.post<User>('/api/login', { username, password })
+        this.http.post<User>('/api/login', { username, password }),
       );
 
       if (user && user.id) {

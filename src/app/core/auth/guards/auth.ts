@@ -1,7 +1,6 @@
-import {  inject } from '@angular/core';
+import { inject } from '@angular/core';
 import { CanActivateFn, Router } from '@angular/router';
 import { UserStore } from '../store/store'; // adjust path
-
 
 // Standalone function guard (Angular 20)
 export const isLoggedInGuard: CanActivateFn = (route, state) => {

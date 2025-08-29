@@ -22,9 +22,7 @@ describe('LoginService (zoneless)', () => {
       ],
     });
 
-    service = runInInjectionContext(injector, () =>
-      injector.get(LoginService),
-    );
+    service = runInInjectionContext(injector, () => injector.get(LoginService));
   });
 
   it('should return true and update store on successful login', async () => {

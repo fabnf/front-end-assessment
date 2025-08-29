@@ -1,4 +1,9 @@
-import { ComponentFixture, TestBed,  fakeAsync, tick  } from '@angular/core/testing';
+import {
+  ComponentFixture,
+  TestBed,
+  fakeAsync,
+  tick,
+} from '@angular/core/testing';
 import { PlayParent } from './playlist-parent';
 import { PlaylistStore } from '../../store/store';
 import { provideHttpClient } from '@angular/common/http';
@@ -8,7 +13,7 @@ import { PlaylistItem } from '../../models/model';
 describe('PlaylistParentComponent (zoneless)', () => {
   let fixture: ComponentFixture<PlayParent>;
   let component: PlayParent;
-let store: jasmine.SpyObj<InstanceType<typeof PlaylistStore>>;
+  let store: jasmine.SpyObj<InstanceType<typeof PlaylistStore>>;
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
@@ -22,7 +27,7 @@ let store: jasmine.SpyObj<InstanceType<typeof PlaylistStore>>;
 
     fixture = TestBed.createComponent(PlayParent);
     component = fixture.componentInstance;
-      store = TestBed.inject(PlaylistStore) as jasmine.SpyObj<
+    store = TestBed.inject(PlaylistStore) as jasmine.SpyObj<
       InstanceType<typeof PlaylistStore>
     >;
 
@@ -37,7 +42,7 @@ let store: jasmine.SpyObj<InstanceType<typeof PlaylistStore>>;
     expect(component.viewMode()).toBe('grid');
   });
 
- it('should toggle viewMode to "cards"', () => {
+  it('should toggle viewMode to "cards"', () => {
     component.toggleView();
     expect(component.viewMode()).toBe('cards');
   });
@@ -49,7 +54,7 @@ let store: jasmine.SpyObj<InstanceType<typeof PlaylistStore>>;
     expect(component.viewMode()).toBe('grid');
   });
 
-  it('should compute playlistName from store', async() => {
+  it('should compute playlistName from store', async () => {
     const testPlaylist: PlaylistItem = {
       id: '1',
       name: 'My Playlist',
@@ -76,4 +81,3 @@ let store: jasmine.SpyObj<InstanceType<typeof PlaylistStore>>;
     expect(component.playlistName()).toBeUndefined();
   });
 });
-

@@ -20,9 +20,10 @@ export class InMemoryDataService implements InMemoryDbService {
       const allUsers = reqInfo.collection ?? users;
 
       const user = allUsers.find(
-        (u: any) => u.username === body.username && u.password === body.password
+        (u: any) =>
+          u.username === body.username && u.password === body.password,
       );
-console.log('status:', user);
+      console.log('status:', user);
       return reqInfo.utils.createResponse$(() => ({
         status: user ? 200 : 401,
 
@@ -32,5 +33,4 @@ console.log('status:', user);
 
     return undefined;
   }
-
 }

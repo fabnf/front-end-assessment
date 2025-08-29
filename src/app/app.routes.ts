@@ -6,7 +6,7 @@ import { LoginComponent } from './core/auth/components/login/login';
 import { PlayParent } from './domains/playlist/components/playlist-parent/playlist-parent';
 
 export const appRoutes: Routes = [
- { path: '', redirectTo: 'playlist', pathMatch: 'full' },
+  { path: '', redirectTo: 'playlist', pathMatch: 'full' },
   { path: 'login', component: LoginComponent },
   {
     path: 'playlists',
@@ -14,5 +14,4 @@ export const appRoutes: Routes = [
     component: PlayParent,
     resolve: { playlists: PlaylistResolver },
   },
-
 ];

@@ -3,10 +3,10 @@ import { computed } from '@angular/core';
 import { User } from '../models/user';
 
 export interface UserState {
- loggedInUser: boolean;
- id?: string | null;
- firstName?: string | null;
- lastName?: string | null;
+  loggedInUser: boolean;
+  id?: string | null;
+  firstName?: string | null;
+  lastName?: string | null;
 }
 
 const initialState: UserState = {
