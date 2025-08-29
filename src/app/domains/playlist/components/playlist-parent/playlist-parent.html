@@ -1,0 +1,8 @@
+<div class="toggle-bar">
+  <h2>{{ playlistName() }}</h2>
+  <button mat-raised-button color="primary" (click)="toggleView()">
+    {{ viewMode() === "grid" ? "Show Cards" : "Show Grid" }}
+  </button>
+</div>
+
+<app-playlist [viewMode]="viewMode()"></app-playlist>

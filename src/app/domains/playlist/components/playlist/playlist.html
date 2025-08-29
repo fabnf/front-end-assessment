@@ -1,0 +1,50 @@
+<div class="playlist-container">
+  @if (loading()) {
+    <div class="alert alert-info">Loading playlists...</div>
+  } @else {
+    <div class="view-wrapper">
+      <!-- GRID VIEW -->
+      @if (viewMode() === "grid") {
+        <div
+          class="grid-view"
+          [class.active]="viewMode() === 'grid'"
+          [class.fade-in]="viewMode() === 'grid'"
+          [class.fade-out]="viewMode() !== 'grid'"
+        >
+          <ag-grid-angular
+            class="ag-theme-alpine"
+            style="width: 100%; height: 70vh"
+            [columnDefs]="columnDefs"
+            [defaultColDef]="defaultColDef"
+            [rowData]="rowData"
+            rowSelection="single"
+            (gridReady)="onGridReady($event)"
+          >
+          </ag-grid-angular>
+        </div>
+      } @else {
+        <!-- CARDS VIEW -->
+        <div
+          class="cards-view"
+          [class.active]="viewMode() === 'cards'"
+          [class.fade-in]="viewMode() === 'cards'"
+          [class.fade-out]="viewMode() !== 'cards'"
+        >
+          @for (item of playlist()?.content; track item) {
+            <mat-card class="playlist-card mat-elevation-z3">
+              <div class="card-content">
+                <img class="artwork" [src]="item.artwork" alt="artwork" />
+                <div class="details">
+                  <h3 class="title">{{ item.name }}</h3>
+                  <p class="subtitle">
+                    <a [href]="item.url" target="_blank">Open Playlist</a>
+                  </p>
+                </div>
+              </div>
+            </mat-card>
+          }
+        </div>
+      }
+    </div>
+  }
+</div>

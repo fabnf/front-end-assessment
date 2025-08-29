@@ -1,0 +1,20 @@
+.toggle-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between; // pushes h2 left, button right
+  padding: 1rem 2rem;
+  background: #fafafa;
+  border-bottom: 1px solid #e0e0e0;
+  margin-bottom: 1.5rem; 
+
+  h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    font-weight: 600;
+    color: #212121;
+  }
+
+  button {
+    min-width: 120px;
+  }
+}
